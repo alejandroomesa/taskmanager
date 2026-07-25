@@ -12,30 +12,34 @@ def print_menu():
 def main():
 
     manager = TaskManager() # Inicializa la clase TaskManager y lo guarda en esta variable
+  
+    print_menu() 
 
-    while True:
+    while True:  
 
-        print_menu()        
+        try:
+            choice = int(input("Elige una opcion: "))
 
-        choice = input("Elige una opcion: ")
+            match choice:
+                case "1":
+                    description = input("Descripcion de la tarea: ")
+                    manager.add_task(description)
+                case "2":
+                    manager.list_tasks()
+                case "3":
+                    id = input("ID de la tarea a completar: ")
+                    manager.complete_task(id)
+                case "4":
+                    id = input("ID de la tarea a eliminar: ")
+                    manager.delete_task(id)
+                case "5":
+                    print("Saliendo...")
+                    break
+                case _:
+                    print("Introduccion no valida. Selecciona otra")
 
-        match choice:
-            case "1":
-                description = input("Descripcion de la tarea: ")
-                manager.add_task(description)
-            case "2":
-                manager.list_tasks()
-            case "3":
-                id = input("ID de la tarea a completar: ")
-                manager.complete_task(id)
-            case "4":
-                id = input("ID de la tarea a eliminar: ")
-                manager.delete_task(id)
-            case "5":
-                print("Saliendo...")
-                break
-            case _:
-                print("Introduccion no valida. Selecciona otra")
+        except ValueError:
+            print("Opcion no valida")
 
 if __name__ == "__main__":
     main()
