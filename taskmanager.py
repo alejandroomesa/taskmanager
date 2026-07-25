@@ -7,8 +7,8 @@ class Task:
 
 # imprime el contenido de nuestra clase y acciones concretas definidas
     def __str__(self):
-        status = "completed" if self.completed else "not completed"
-        return f"Task {self.id}: {self.description} [{status}]"
+        status = "✓" if self.completed else " "
+        return f"[{status}] #{self.id}: {self.description}"
 
 
 class TaskManager:

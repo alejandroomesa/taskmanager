@@ -21,18 +21,18 @@ def main():
             choice = int(input("Elige una opcion: "))
 
             match choice:
-                case "1":
+                case 1:
                     description = input("Descripcion de la tarea: ")
                     manager.add_task(description)
-                case "2":
+                case 2:
                     manager.list_tasks()
-                case "3":
+                case 3:
                     id = input("ID de la tarea a completar: ")
                     manager.complete_task(id)
-                case "4":
-                    id = input("ID de la tarea a eliminar: ")
+                case 4:
+                    id = int(input("ID de la tarea a eliminar: "))
                     manager.delete_task(id)
-                case "5":
+                case 5:
                     print("Saliendo...")
                     break
                 case _:
