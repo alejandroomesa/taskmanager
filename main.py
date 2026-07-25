@@ -12,10 +12,10 @@ def print_menu():
 def main():
 
     manager = TaskManager() # Inicializa la clase TaskManager y lo guarda en esta variable
-  
-    print_menu() 
 
-    while True:  
+    while True:
+
+        print_menu() 
 
         try:
             choice = int(input("Elige una opcion: "))
